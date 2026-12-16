@@ -5089,3 +5089,4 @@
 {"date":"2026-12-12","btc_supply":20010900,"btc":48035.49469139386,"xau":3707.4123640460143,"xag":43.825,"brent":101.36,"forward_filled":["brent"],"gasoline":3.464,"diesel":5.286}
 {"date":"2026-12-13","btc_supply":20011350,"btc":47804.519324302564,"xau":3704.8520733821374,"xag":42.113,"brent":101.36,"forward_filled":["brent"],"gasoline":3.464,"diesel":5.286}
 {"date":"2026-12-14","btc_supply":20011800,"btc":45258.996502287504,"xau":3642.1215687666413,"xag":42.81,"brent":101.36,"forward_filled":["brent"],"gasoline":3.393,"diesel":5.015}
+{"date":"2026-12-15","btc_supply":20012250,"btc":45030.141634363485,"xau":3685.1876918731773,"xag":42.323,"brent":101.36,"forward_filled":["brent","gasoline","diesel"],"gasoline":3.393,"diesel":5.015}
