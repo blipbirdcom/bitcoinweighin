@@ -1,7 +1,7 @@
 {
-  "lastRun": "2026-12-17T07:53:58.303Z",
+  "lastRun": "2026-12-18T07:30:16.362Z",
   "type": "daily",
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "sources": {
     "btc": {
       "status": "ok",
@@ -25,68 +25,24 @@
       "status": "carry-back",
       "httpStatus": 200,
       "rowCount": 7,
-      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=DCOILBRENTEU&observation_start=2026-12-06&observation_end=2026-12-16&api_key=***&file_type=json",
+      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=DCOILBRENTEU&observation_start=2026-12-07&observation_end=2026-12-17&api_key=***&file_type=json",
       "matchedDate": "2026-12-15"
     },
     "gasoline": {
       "status": "carry-back",
       "httpStatus": 200,
       "rowCount": 2,
-      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=GASREGW&observation_start=2026-12-06&observation_end=2026-12-16&api_key=***&file_type=json",
+      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=GASREGW&observation_start=2026-12-07&observation_end=2026-12-17&api_key=***&file_type=json",
       "matchedDate": "2026-12-14"
     },
     "diesel": {
       "status": "carry-back",
       "httpStatus": 200,
       "rowCount": 2,
-      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=GASDESW&observation_start=2026-12-06&observation_end=2026-12-16&api_key=***&file_type=json",
+      "url": "https://api.stlouisfed.org/fred/series/observations?series_id=GASDESW&observation_start=2026-12-07&observation_end=2026-12-17&api_key=***&file_type=json",
       "matchedDate": "2026-12-14"
     }
   },
-  "revisions": [
-    {
-      "date": "2026-12-09",
-      "field": "brent",
-      "from": 101.36,
-      "to": 95.7
-    },
-    {
-      "date": "2026-12-10",
-      "field": "brent",
-      "from": 101.36,
-      "to": 90.83
-    },
-    {
-      "date": "2026-12-11",
-      "field": "brent",
-      "from": 101.36,
-      "to": 84.37
-    },
-    {
-      "date": "2026-12-12",
-      "field": "brent",
-      "from": 101.36,
-      "to": 84.37
-    },
-    {
-      "date": "2026-12-13",
-      "field": "brent",
-      "from": 101.36,
-      "to": 84.37
-    },
-    {
-      "date": "2026-12-14",
-      "field": "brent",
-      "from": 101.36,
-      "to": 84.28
-    },
-    {
-      "date": "2026-12-15",
-      "field": "brent",
-      "from": 101.36,
-      "to": 83.33
-    }
-  ],
   "cross_validation": {
     "status": "skipped",
     "threshold_pct": 0.5,
