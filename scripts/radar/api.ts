@@ -34,10 +34,13 @@ export const handlesOf = (wl: Watchlist) => Object.entries(wl.groups).flatMap(([
 const GAP_MS = Number(process.env.TWITTERAPI_IO_GAP_MS ?? 5200);
 let lastCall = 0;
 export const usage = { requests: 0, returned: 0, credits: 0 };
-// Blipbird meters search separately and has no minimum for empty pages.
-const charge = (n: number, search = false) => {
+// Estimate in the radar's existing units (100,000 credits per USD).
+const charge = (n: number, kind: 'search' | 'timeline' | 'ids', checked = 0) => {
 	usage.returned += n;
-	usage.credits += blipbirdKey ? n * (search ? 30 : 15) : Math.max(15, 15 * n);
+	if (!blipbirdKey) usage.credits += Math.max(15, 15 * n);
+	else if (kind === 'search') usage.credits += Math.max(1, n) * 30;
+	else if (kind === 'timeline') usage.credits += Math.max(20, n * 15);
+	else usage.credits += Math.max(checked, n) * 20;
 };
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -93,13 +96,13 @@ export async function recentPosts(userName: string): Promise<Post[]> {
 	type R = { data?: { tweets?: Post[] }; tweets?: Post[] };
 	const r = await api<R>(`/user/last_tweets?userName=${encodeURIComponent(userName)}&includeReplies=false`);
 	const tweets = r.data?.tweets ?? r.tweets ?? [];
-	charge(tweets.length);
+	charge(tweets.length, 'timeline');
 	return tweets.filter(isOriginal);
 }
 
 /**
  * Every original post from these accounts since a moment, newest first, via
- * advanced search: one call per page of 20, paying only for what's new.
+ * advanced search: one call per page, charged before local filtering.
  * X caps query length, so handles go in batches.
  */
 export async function postsSince(handles: string[], sinceSec: number, untilSec: number): Promise<Post[]> {
@@ -111,7 +114,7 @@ export async function postsSince(handles: string[], sinceSec: number, untilSec: 
 			type R = { tweets?: Post[]; has_next_page?: boolean; next_cursor?: string };
 			const r = await api<R>(`/tweet/advanced_search?queryType=Latest&query=${encodeURIComponent(q)}&cursor=${encodeURIComponent(cursor)}`);
 			const tweets = r.tweets ?? [];
-			charge(tweets.length, true);
+			charge(tweets.length, 'search');
 			out.push(...tweets.filter(isOriginal));
 			if (!r.has_next_page || !r.next_cursor || !tweets.length) break;
 			cursor = r.next_cursor;
@@ -125,8 +128,9 @@ export async function postsByIds(ids: string[]): Promise<Post[]> {
 	const out: Post[] = [];
 	for (let i = 0; i < ids.length; i += 100) {
 		type R = { tweets?: Post[] };
-		const r = await api<R>(`/tweets?tweet_ids=${ids.slice(i, i + 100).join(',')}`);
-		charge(r.tweets?.length ?? 0);
+		const batch = ids.slice(i, i + 100);
+		const r = await api<R>(`/tweets?tweet_ids=${batch.join(',')}`);
+		charge(r.tweets?.length ?? 0, 'ids', new Set(batch).size);
 		out.push(...(r.tweets ?? []));
 	}
 	return out;

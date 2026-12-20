@@ -32,8 +32,10 @@ the new secret to that same variable in the sweep step. It takes precedence
 over `TWITTERAPI_IO_KEY`, which selects the discontinued TwitterAPI.io service.
 The fixture path needs neither key.
 
-Blipbird bills search at $0.30 and post lookups at $0.15 per 1,000 returned
-posts, before the radar filters them. Empty results cost nothing. The optional
+Blipbird search is $0.30 per 1,000 results and timelines are $0.15 per 1,000
+before filtering. Each successful page costs at least $0.00030 for search or
+$0.00020 for a timeline, even if empty. ID batches cost $0.00020 per distinct
+ID checked in each request, including missing posts. The optional
 `--verify` profile checks are separate from the post cost summary.
 
 Drafts and alerts use `CLAUDE_CODE_OAUTH_TOKEN` (run `claude setup-token`

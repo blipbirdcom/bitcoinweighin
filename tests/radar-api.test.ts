@@ -81,11 +81,11 @@ describe('radar api() against a flaky upstream', () => {
 			expect(init.headers['x-api-key']).toBe('new-key');
 			expect(init.redirect).toBe('error');
 		}
-		expect(usage).toEqual({ requests: 3, returned: 2, credits: 60 });
+		expect(usage).toEqual({ requests: 3, returned: 2, credits: 80 });
 		expect(costLine()).toContain('Blipbird');
 	});
 
-	it('meters timeline and batch reads at the lookup rate', async () => {
+	it('applies the one-post timeline minimum and charges for the ID lookup', async () => {
 		vi.stubEnv('BLIPBIRD_API_KEY', 'new-key');
 		vi.stubGlobal('fetch', vi.fn()
 			.mockResolvedValueOnce(Response.json({ data: { tweets: [{ id: '1', text: 'one' }] } }))
@@ -94,7 +94,18 @@ describe('radar api() against a flaky upstream', () => {
 		const { recentPosts, postsByIds, usage } = await import('../scripts/radar/api');
 		await recentPosts('alice');
 		await postsByIds(['1']);
-		expect(usage.credits).toBe(30);
+		expect(usage.credits).toBe(40);
+	});
+
+	it('counts successful empty pages and distinct missing IDs per batch', async () => {
+		vi.stubEnv('BLIPBIRD_API_KEY', 'new-key');
+		vi.stubGlobal('fetch', vi.fn().mockImplementation(async () => ok()));
+		vi.resetModules();
+		const { postsSince, recentPosts, postsByIds, usage } = await import('../scripts/radar/api');
+		await postsSince(['alice'], 1, 2);
+		await recentPosts('alice');
+		await postsByIds(['1', '1', '2']);
+		expect(usage).toEqual({ requests: 3, returned: 0, credits: 90 });
 	});
 
 	it('keeps the old key on its own host and never retries a permanent shutdown', async () => {
